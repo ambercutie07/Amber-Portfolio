@@ -1,4 +1,4 @@
-// ===== MOBILE MENU =====
+// Mobile menu
 // The hamburger itself is pure CSS (checkbox). This just closes it
 // after a link is tapped, or when Escape is pressed.
 const navToggle = document.getElementById("nav-toggle");
@@ -14,7 +14,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") navToggle.checked = false;
 });
 
-// ===== ACTIVE NAV LINK ON SCROLL =====
+// Active nav link on scroll
 const sections = document.querySelectorAll("main section[id]");
 
 const observer = new IntersectionObserver(
@@ -31,5 +31,12 @@ const observer = new IntersectionObserver(
 
 sections.forEach((section) => observer.observe(section));
 
-// ===== FOOTER YEAR =====
+// Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
+
+
+document.querySelectorAll(".fav-img, .passion-img").forEach((img) => {
+  const hide = () => img.remove();
+  img.addEventListener("error", hide);
+  if (img.complete && img.naturalWidth === 0) hide();
+});
