@@ -30,6 +30,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#hobbies">Hobbies</a></li>
+        <li><a href="#favorites">Favorities</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -67,7 +68,7 @@
     </section>
 
     <!-- ===== ABOUT ===== -->
-    <section id="about" class="section about">
+       <section id="about" class="section about">
       <div class="section-inner">
         <h2 class="section-title">About me</h2>
 
@@ -100,15 +101,10 @@
               Majorette is where my love for dance and performing comes together.
             </p>
 
-            <!-- Baton illustration (twirls on hover) -->
-            <svg class="baton" viewBox="0 0 300 80" aria-hidden="true">
-              <g class="baton-stick">
-                <line x1="30" y1="40" x2="270" y2="40" stroke="#c084fc" stroke-width="5" stroke-linecap="round"/>
-                <circle cx="24" cy="40" r="14" fill="#8b5cf6"/>
-                <circle cx="276" cy="40" r="10" fill="#8b5cf6"/>
-                <rect x="144" y="34" width="12" height="12" rx="3" fill="#f3eefc"/>
-              </g>
-            </svg>
+            <!-- Majorette photo frame: save the picture as images/majorette.jpg -->
+            <div class="passion-frame" data-label="Majorette photo">
+              <img class="passion-img" src="majorette.jpg" alt="Amber with her majorette baton" />
+            </div>
           </article>
 
         </div>
@@ -176,6 +172,66 @@
         </ul>
       </div>
     </section>
+
+     <section id="favorites" class="section favorites">
+      <div class="section-inner">
+        <h2 class="section-title">Favorites</h2>
+
+        <div class="fav-grid">
+
+          <article class="fav-card">
+            <!-- Put her image at images/favorites/movies.jpg (or change the file name here) -->
+            <div class="fav-image" data-label="Movies &amp; Series">
+              <img class="fav-img" src="Favorite/movies.png" alt="Favorite movies and series" />
+            </div>
+            <h3>Movies &amp; Series</h3>
+            <ul class="fav-list">
+              <li>Ang Panday</li>
+              <li>Uncanny Encounter <span class="fav-tag">Korean series</span></li>
+              <li>Parasyte <span class="fav-tag">Korean series</span></li>
+            </ul>
+          </article>
+
+          <article class="fav-card">
+            <div class="fav-image" data-label="Songs">
+              <img class="fav-img" src="Favorite/music.png" alt="Favorite songs" />
+            </div>
+            <h3>Songs</h3>
+            <ul class="fav-list">
+              <li>Pahintulot</li>
+              <li>Lilim</li>
+            </ul>
+          </article>
+
+          <article class="fav-card">
+            <div class="fav-image" data-label="Food &amp; Snacks">
+              <img class="fav-img" src="Favorite/food.png" alt="Favorite food and snacks" />
+            </div>
+            <h3>Food &amp; Snacks</h3>
+            <ul class="fav-list">
+              <li>Sinigang na baboy</li>
+              <li>Tortang talong</li>
+              <li>Shawarma</li>
+              <li>Takoyaki</li>
+              <li>Fries</li>
+            </ul>
+          </article>
+
+          <article class="fav-card">
+            <div class="fav-image" data-label="Drinks">
+              <img class="fav-img" src="Favorite/drinks.png" alt="Favorite drinks" />
+            </div>
+            <h3>Drinks</h3>
+            <ul class="fav-list">
+              <li>Royal</li>
+              <li>Yakult</li>
+              <li>Water <span class="fav-tag">yes, really</span></li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
     <!-- ===== CONTACT ===== -->
     <section id="contact" class="section contact">
       <div class="section-inner">
@@ -190,6 +246,8 @@
         </div>
       </div>
     </section>
+
+     
   </main>
 
   <!-- ===== FOOTER ===== -->

@@ -1,6 +1,4 @@
-/* ===================================================
-   THEME (purple + black)
-=================================================== */
+/* Theme (purple + black) */
 :root {
   --ink: #07050b;
   --panel: #130d1f;
@@ -15,9 +13,7 @@
   --nav-height: 68px;
 }
 
-/* ===================================================
-   BASE
-=================================================== */
+/* Base */
 *,
 *::before,
 *::after {
@@ -52,9 +48,7 @@ a:focus-visible,
   outline-offset: 4px;
 }
 
-/* ===================================================
-   NAVBAR
-=================================================== */
+/* Navbar */
 .navbar {
   position: sticky;
   top: 0;
@@ -126,9 +120,7 @@ a:focus-visible,
     opacity 0.3s;
 }
 
-/* ===================================================
-   BUTTONS
-=================================================== */
+/* Buttons */
 .btn {
   display: inline-block;
   padding: 12px 28px;
@@ -156,9 +148,7 @@ a:focus-visible,
   background: var(--violet);
 }
 
-/* ===================================================
-   HOME
-=================================================== */
+/* Home */
 .home {
   min-height: calc(100vh - var(--nav-height));
   display: flex;
@@ -256,9 +246,7 @@ a:focus-visible,
   color: var(--violet);
 }
 
-/* ===================================================
-   SHARED SECTION STYLES
-=================================================== */
+/* Shared section styles */
 .section {
   padding: 96px 24px;
 }
@@ -275,9 +263,7 @@ a:focus-visible,
   margin-bottom: 40px;
 }
 
-/* ===================================================
-   ABOUT
-=================================================== */
+/* About */
 .about {
   border-top: 1px solid var(--line);
 }
@@ -365,21 +351,41 @@ a:focus-visible,
   z-index: 1;
 }
 
-.baton {
-  width: 100%;
-  max-width: 320px;
-  height: auto;
-  display: block;
+/* Framed majorette photo */
+.passion-frame {
+  position: relative;
+  z-index: 1;
   margin-top: 28px;
-  overflow: visible;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  border: 2px solid var(--orchid);
+  outline: 2px solid rgba(139, 92, 246, 0.5);
+  outline-offset: 8px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(
+      circle at 30% 30%,
+      rgba(139, 92, 246, 0.45),
+      transparent 70%
+    ),
+    var(--ink);
+  box-shadow: 0 0 40px rgba(139, 92, 246, 0.3);
 }
-.baton-stick {
-  transform-origin: 150px 40px;
-  transition: transform 0.8s ease;
+.passion-frame::before {
+  content: attr(data-label);
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: var(--orchid);
+  opacity: 0.7;
 }
-.passion:hover .baton-stick,
-.passion:focus-within .baton-stick {
-  transform: rotate(360deg);
+.passion-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .star {
@@ -405,9 +411,7 @@ a:focus-visible,
   opacity: 0.6;
 }
 
-/* ===================================================
-   RESPONSIVE: tablet and phone
-=================================================== */
+/* Responsive: tablet and phone */
 @media (max-width: 768px) {
   /* navbar */
   .hamburger {
@@ -491,9 +495,7 @@ a:focus-visible,
   }
 }
 
-/* ===================================================
-   SKILLS
-=================================================== */
+/* Skills */
 .skills,
 .hobbies {
   border-top: 1px solid var(--line);
@@ -537,9 +539,7 @@ a:focus-visible,
   font-size: 0.95rem;
 }
 
-/* ===================================================
-   HOBBIES
-=================================================== */
+/* Hobbies */
 .hobby-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -570,7 +570,7 @@ a:focus-visible,
   max-width: 30ch;
 }
 
-/* ===== RESPONSIVE: skills + hobbies ===== */
+/* Responsive: skills + hobbies */
 @media (max-width: 900px) {
   .skills-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -590,9 +590,7 @@ a:focus-visible,
   }
 }
 
-/* ===================================================
-   CONTACT
-=================================================== */
+/* Contact */
 .contact {
   border-top: 1px solid var(--line);
 }
@@ -637,9 +635,7 @@ a:focus-visible,
   overflow-wrap: anywhere;
 }
 
-/* ===================================================
-   FOOTER
-=================================================== */
+/* Footer */
 .footer {
   display: flex;
   justify-content: space-between;
@@ -677,5 +673,93 @@ a:focus-visible,
   .nav-links a.active {
     border-color: var(--line);
     color: var(--orchid);
+  }
+}
+
+/* Favorites */
+.favorites {
+  border-top: 1px solid var(--line);
+}
+
+.fav-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.fav-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px 20px 28px;
+  transition:
+    border-color 0.25s,
+    transform 0.25s;
+}
+.fav-card:hover {
+  border-color: var(--violet);
+  transform: translateY(-4px);
+}
+
+/* Image area. The label shows only until a real image loads. */
+.fav-image {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 22px;
+  background:
+    radial-gradient(
+      circle at 30% 30%,
+      rgba(139, 92, 246, 0.45),
+      transparent 70%
+    ),
+    var(--ink);
+  display: grid;
+  place-items: center;
+}
+.fav-image::before {
+  content: attr(data-label);
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: var(--orchid);
+  opacity: 0.7;
+}
+.fav-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fav-card h3 {
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  margin: 0 8px 14px;
+}
+
+.fav-list {
+  margin: 0 8px;
+}
+.fav-list li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.fav-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 10px;
+  font-size: 0.75rem;
+  color: var(--orchid);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+  .fav-grid {
+    grid-template-columns: 1fr;
   }
 }
